@@ -1,4 +1,4 @@
-from django.conf.urls import include, url
+from django.urls import include, re_path
 from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
@@ -7,9 +7,9 @@ from django.conf.urls.static import static
 from . import views
 
 urlpatterns = [
-    url(r'^DOCTYPE_CODERS/ADM/', admin.site.urls),
-    url(r'^', include('music.urls')),
-    url(r'^$', views.page),
+    re_path(r'^DOCTYPE_CODERS/ADM/', admin.site.urls),
+    re_path(r'^', include('music.urls')),
+    re_path(r'^$', views.page),
 ]
 
 admin.site.site_header = "Administration de DOCTYPE_Coders"
